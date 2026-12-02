@@ -1,0 +1,18 @@
+Customer Accounts UPDATE example
+
+The following command updates account 1 on a local service listening on port
+8080. The sample response assumes the Ada Lovelace account from
+rest-create-done exists in the database. It is an expected example response,
+not a captured live cURL execution.
+
+Command:
+
+curl -sS -X PUT http://localhost:8080/api/accounts/1 \
+  -H "Content-Type: application/json" \
+  -d '{"name":"Ada Byron","email":"ada@example.com","phone_number":"+1-555-0100","disabled":true}' \
+  -w "\nHTTP %{http_code}\n"
+
+Expected output:
+
+{"disabled":true,"email":"ada@example.com","id":1,"name":"Ada Byron","phone_number":"+1-555-0100"}
+HTTP 200
