@@ -77,6 +77,20 @@ class AccountRoutesTestCase(unittest.TestCase):
         self.assertEqual({"status": "ok"}, response.get_json())
         self.assertIn("X-Content-Type-Options", response.headers)
 
+    def test_cors_allows_configured_origin_and_rejects_other_origins(self):
+        allowed = self.client.get(
+            "/api/accounts", headers={"Origin": "http://localhost:3000"}
+        )
+        self.assertEqual(
+            "http://localhost:3000",
+            allowed.headers.get("Access-Control-Allow-Origin"),
+        )
+
+        rejected = self.client.get(
+            "/api/accounts", headers={"Origin": "https://untrusted.example"}
+        )
+        self.assertIsNone(rejected.headers.get("Access-Control-Allow-Origin"))
+
 
 if __name__ == "__main__":
     unittest.main()
