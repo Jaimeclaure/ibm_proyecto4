@@ -17,7 +17,7 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
-          python-version: "3.9"
+          python-version: "3.11"
 
       - name: Install dependencies
         run: |
@@ -28,4 +28,5 @@ jobs:
         run: flake8 service tests
 
       - name: Run tests
-        run: nosetests
+        # nose 1.3.7 still imports collections.Callable, removed in Python 3.10.
+        run: python -c "import collections, collections.abc; collections.Callable = collections.abc.Callable; import nose; nose.main()"
