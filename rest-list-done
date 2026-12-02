@@ -1,0 +1,16 @@
+Customer Accounts LIST example
+
+The following command lists accounts from a local service listening on port
+8080. The sample response assumes the Ada Lovelace account from
+rest-create-done already exists in the database. It is an expected example
+response, not a captured live cURL execution.
+
+Command:
+
+curl -sS -X GET http://localhost:8080/api/accounts \
+  -w "\nHTTP %{http_code}\n"
+
+Expected output:
+
+[{"disabled":false,"email":"ada@example.com","id":1,"name":"Ada Lovelace","phone_number":"+1-555-0100"}]
+HTTP 200
