@@ -1,0 +1,9 @@
+Docker image inspection output from GitHub Actions run #15
+Run URL: https://github.com/Jaimeclaure/ibm_proyecto4/actions/runs/46990724032
+Build commit: 96497432bc1ccaecf9307a3f7511b738d427cfd7
+Image built on the GitHub Actions runner; it was not pushed to a registry.
+
+Name: customer-accounts:latest
+Image ID: sha256:eb680a565ffd851d6d553d07c360f1675f81cba6115ff12d122fc50d8c8742dd
+Created: 2026-12-02T23:02:06.99175927Z
+Size: 59709445 bytes
