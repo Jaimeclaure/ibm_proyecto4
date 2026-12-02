@@ -1,0 +1,17 @@
+Customer Accounts CREATE example
+
+The following command creates an account against a local service listening on
+port 8080. The sample response assumes a fresh database. It is an expected
+example response, not a captured live cURL execution.
+
+Command:
+
+curl -sS -X POST http://localhost:8080/api/accounts \
+  -H "Content-Type: application/json" \
+  -d '{"name":"Ada Lovelace","email":"ada@example.com","phone_number":"+1-555-0100"}' \
+  -w "\nHTTP %{http_code}\n"
+
+Expected output:
+
+{"disabled":false,"email":"ada@example.com","id":1,"name":"Ada Lovelace","phone_number":"+1-555-0100"}
+HTTP 201
