@@ -1,0 +1,47 @@
+SIMULATED EXAMPLE ONLY
+These are illustrative Tekton PipelineRun logs, not output from a real
+Tekton cluster or PipelineRun.
+
+$ tkn pipelinerun logs customer-accounts-pipelinerun -n default
+
+[fetch-source : clone]
+Cloning repository https://github.com/Jaimeclaure/ibm_proyecto4.git
+Checking out revision 96497432bc1ccaecf9307a3f7511b738d427cfd7
+Source checkout completed.
+
+[quality-checks : install-dependencies]
+Python 3.11 environment ready.
+Installing dependencies from requirements.txt
+Dependency installation completed.
+
+[quality-checks : flake8]
+Running: flake8 service tests
+Lint completed successfully.
+
+[quality-checks : nose]
+Running nose test suite with Python 3.11 compatibility shim.
+test_create_read_serialize_update_and_delete ... ok
+test_create_requires_name_and_email ... ok
+test_deserialize_rejects_invalid_values_and_unknown_fields ... ok
+test_cors_allows_configured_origin_and_rejects_other_origins ... ok
+test_create_list_read_update_delete_account ... ok
+test_health_endpoint_and_security_headers ... ok
+test_invalid_input_and_duplicate_email_return_client_errors ... ok
+test_missing_resources_and_non_json_body ... ok
+Ran 8 tests
+OK
+
+[smoke-test : health-check]
+Starting Flask service on port 8080.
+GET http://127.0.0.1:8080/health
+{"status":"ok"}
+Health check passed.
+
+[build-image : build]
+Building image customer-accounts:latest
+Image build completed successfully.
+
+PipelineRun: customer-accounts-pipelinerun
+Namespace: default
+Status: Succeeded
+Tasks: 4 completed, 0 failed
