@@ -1,0 +1,41 @@
+GitHub Actions CI Build - successful run
+
+Repository: Jaimeclaure/ibm_proyecto4
+Branch: main
+Run: 4
+Workflow run URL: https://github.com/Jaimeclaure/ibm_proyecto4/actions/runs/46981360560
+Executed commit: 91ee6ec258a96027bbd9a0ec81e3ecd459b0ad6a
+Runner: ubuntu-latest
+Python: 3.11.18
+Conclusion: success
+
+Workflow job: test
+
+Step results:
+[success] Set up job
+[success] Check out repository (actions/checkout@v4)
+[success] Set up Python (actions/setup-python@v5)
+[success] Install dependencies (pip install -r requirements.txt)
+[success] Lint (flake8 service tests)
+[success] Run tests (nose 1.3.7)
+[success] Post Set up Python
+[success] Post Check out repository
+[success] Complete job
+
+Test output:
+test_create_read_serialize_update_and_delete ... ok
+test_create_requires_name_and_email ... ok
+test_deserialize_rejects_invalid_values_and_unknown_fields ... ok
+test_create_list_read_update_delete_account ... ok
+test_health_endpoint_and_security_headers ... ok
+test_invalid_input_and_duplicate_email_return_client_errors ... ok
+test_missing_resources_and_non_json_body ... ok
+
+Ran 7 tests in 0.417s
+OK
+
+Coverage summary:
+service/__init__.py  94%
+service/models.py    91%
+service/routes.py    89%
+TOTAL                91%
