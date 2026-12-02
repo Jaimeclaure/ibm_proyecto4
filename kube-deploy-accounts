@@ -1,0 +1,20 @@
+SIMULATED EXAMPLE ONLY
+This is not output collected from a running Kubernetes cluster.
+Assumptions: the customer-accounts image is available to the cluster and the
+deployment's persistent volume claim is bound.
+
+$ kubectl get deployments
+NAME               READY   UP-TO-DATE   AVAILABLE   AGE
+customer-accounts  1/1     1            1           3m
+
+$ kubectl get pods
+NAME                                READY   STATUS    RESTARTS   AGE
+customer-accounts-6f7c9f8d7b-x2qpk  1/1     Running   0          3m
+
+$ kubectl get replicasets
+NAME                           DESIRED   CURRENT   READY   AGE
+customer-accounts-6f7c9f8d7b   1         1         1       3m
+
+$ kubectl get services
+NAME               TYPE        CLUSTER-IP    EXTERNAL-IP   PORT(S)    AGE
+customer-accounts  ClusterIP   10.96.143.27  <none>        8080/TCP   3m
