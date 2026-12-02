@@ -46,3 +46,11 @@ jobs:
           done
           cat /tmp/customer-accounts.log >&2
           exit 1
+
+      - name: Build and inspect Docker image
+        run: |
+          docker build --tag customer-accounts:latest .
+          docker image inspect customer-accounts:latest --format 'Name: {{index .RepoTags 0}}
+          Image ID: {{.Id}}
+          Created: {{.Created}}
+          Size: {{.Size}} bytes'
