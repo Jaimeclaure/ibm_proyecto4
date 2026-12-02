@@ -1,0 +1,15 @@
+Customer Accounts DELETE example
+
+The following command deletes account 1 from a local service listening on
+port 8080. The sample assumes the Ada Lovelace account from rest-create-done
+exists in the database. It is an expected example response, not a captured
+live cURL execution.
+
+Command:
+
+curl -sS -X DELETE http://localhost:8080/api/accounts/1 \
+  -w "\nHTTP %{http_code}\n"
+
+Expected output:
+
+HTTP 204
